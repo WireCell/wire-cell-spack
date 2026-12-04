@@ -26,6 +26,11 @@ class WireCellToolkit(Package, CudaPackage):
     version("porting", branch="apply-pointcloud")
     version("spng",    branch="spng")
 
+    version("0.38.3", sha256="fff1b133bec2e624c9b0cc6b7110c6cc12a1160eefc6b6edf6f15e05e2c2abae")
+    version("0.38.2", sha256="f737367e30297e97e1d6ab3e5f65eb6e4a51490eb9892ebbb1140dce1f3c039b")
+    version("0.38.1", sha256="544ab9a80427e9e97ad6441c093cf2c5e29c46995c730c91e2d47c09445e7286")
+    version("0.38.0", sha256="14f3ab9b31feb8cce85b7865b3d1817a35fec73df14bf4165131550910fff8fc")
+
     version("0.37.1", sha256="8b43aa354637670372e8e22bb3270ec2667fbf3ec2ac0f2a73a8f3a2d6e42f3e")
     version("0.37.0", sha256="3951eaaeac284b993931329410c987d05bc9942defc8a9b3f24d5b0d66b32fe6") 
 
