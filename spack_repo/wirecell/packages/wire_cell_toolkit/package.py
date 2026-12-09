@@ -126,6 +126,9 @@ class WireCellToolkit(Package, CudaPackage):
 
     # Required
 
+    # Need explicit dependence on zlib so path is included in PKG_CONFIG_PATH
+    depends_on('zlib')
+
     depends_on('wire-cell-data')
 
     depends_on('eigen @3.4.0:')
