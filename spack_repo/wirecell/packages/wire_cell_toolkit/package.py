@@ -43,6 +43,7 @@ class WireCellToolkit(Package, CudaPackage):
 
     version("0.33.0", sha256="8b70afeb4630a9d25ec6734e16c1d9b649357a20bdabb8b3f891a82d673fe78d")
 
+    version("0.32.2", sha256="f831e7f83f7611f9baedce63d113f74aa0def0e5d8dc67a4cc3ee92da1562407")
     version("0.32.1", sha256="17593baa92354357b6d16c42bfd95e7b47fb8f5c606be7eccb2099b7bab41492")
 
     version("0.30.7", sha256="7e8d82203ae4b1af97897d2bc0271a7c0bc4bfa22267f2378710471bd04cfc2a")
