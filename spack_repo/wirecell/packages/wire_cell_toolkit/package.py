@@ -323,7 +323,7 @@ class WireCellToolkit(Package, CudaPackage):
         # finds this spack python, sets INCLUDES_PYTHON, and keeps pyutil.
         # ~python passes --with-python=no so INCLUDES_PYTHON stays unset and wcb
         # drops pyutil (and clus builds without WCPPyUtil).
-        with when("@0.35:"):
+        if spec.satisfies("@0.35:"):
             if spec.satisfies('+python'):
                 pyver = spec['python'].version.up_to(2)
                 cfg += [
