@@ -323,16 +323,17 @@ class WireCellToolkit(Package, CudaPackage):
         # finds this spack python, sets INCLUDES_PYTHON, and keeps pyutil.
         # ~python passes --with-python=no so INCLUDES_PYTHON stays unset and wcb
         # drops pyutil (and clus builds without WCPPyUtil).
-        if spec.satisfies('+python'):
-            pyver = spec['python'].version.up_to(2)
-            cfg += [
-                "--with-python={0}".format(spec['python'].prefix),
-                "--with-python-include={0}/python{1}".format(spec['python'].prefix.include, pyver),
-                "--with-python-lib={0}".format(spec['python'].prefix.lib),
-                "--with-python-libs=python{0}".format(pyver),
-            ]
-        else:
-            cfg += ["--with-python=no"]
+        with when("@0.35:"):
+            if spec.satisfies('+python'):
+                pyver = spec['python'].version.up_to(2)
+                cfg += [
+                    "--with-python={0}".format(spec['python'].prefix),
+                    "--with-python-include={0}/python{1}".format(spec['python'].prefix.include, pyver),
+                    "--with-python-lib={0}".format(spec['python'].prefix.lib),
+                    "--with-python-libs=python{0}".format(pyver),
+                ]
+            else:
+                cfg += ["--with-python=no"]
 
         # The --notests flag is vestigial in more recent versions but doesn't
         # hurt to keep it in order to avoid making version dependency code here.
